@@ -3,8 +3,8 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ras-acoustics"
-version = "0.2.0"
+name = "ras"
+version = "0.0.1"
 description = "Representative Acoustic States analysis from spectrograms"
 readme = "README.md"
 requires-python = ">=3.10"
