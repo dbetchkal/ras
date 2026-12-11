@@ -161,13 +161,8 @@ class Spectrogram:
         return frame
 
     def sampling_interval_seconds(self, *, atol_seconds: float = 1e-6) -> float:
-        delta = np.diff(self.time.asi8).astype(np.float64) / 1e9
+        delta = (np.diff(self.time.to_numpy()) / np.timedelta64(1, "s"))
         median = float(np.median(delta))
-        # if median <= 0 or not np.allclose(delta, median, rtol=0, atol=atol_seconds):
-        #     raise InputContractError(
-        #         "Preprocessing requires a regularly sampled DatetimeIndex. "
-        #         "Resample explicitly before analysis."
-        #     )
         return median
 
     def select_frequency(
