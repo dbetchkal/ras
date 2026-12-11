@@ -74,6 +74,9 @@ class RAS:
         *,
         frequency_centers_hz: np.ndarray | pd.Series | None = None,
     ) -> RASResult:
+
+        logger.info("Initializing Representative Acoustic States (RAS) analysis of input spectrogram...")
+        
         spec = Spectrogram.from_frame(
             S, frequency_centers_hz=frequency_centers_hz
         )
@@ -81,7 +84,7 @@ class RAS:
 
         exposure = estimate_exposure(spec, self.config.preprocessing)
         M_df = exposure.M.to_frame(copy=False)
-        logger.info("Hypersphere M has been estimated.")
+        logger.info("Hypersphere `M` has been estimated.")
 
         from .sampling import stratified_entropy_sample
         sampled = stratified_entropy_sample(
@@ -108,7 +111,7 @@ class RAS:
                 self.config.random_state,
             )
 
-        logger.info("Representative acoustic states X_N have been learned.")
+        logger.info("Representative acoustic states `X_N` have been learned.")
 
         X_N = np.asarray(X_N, dtype=np.float64)
         if X_N.ndim != 2 or X_N.shape[1] != M_df.shape[1]:
@@ -130,12 +133,12 @@ class RAS:
             raise ValueError("No observations were assigned to states.")
         weights = mean_activity / mean_activity.sum()
 
-        logger.info("A representative state has been assigned to each frame in M")
+        logger.info("A representative state has been assigned to each frame in `M`")
 
         x_star, medoid_idx = spherical_medoid(X_N, weights)
         ecc_idx = furthest_state(X_N[medoid_idx], X_N)
 
-        logger.info("The medoid and it's eccentricity have been calculated.")
+        logger.info("The medoid and it's eccentricity have been calculated from `X_N`.")
 
         S_band = spec.to_frame(copy=False).iloc[
             :, spec.frequency.select_positions(
@@ -191,7 +194,7 @@ class RAS:
             weight=self.config.graph.edge_weight,
         )
 
-        logger.info("The Minimum Spanning Tree Graph has been created and relevant structure analyzed.")
+        logger.info("The minimum spanning tree graph `G_MST` has been created and relevant structure analyzed.")
 
         diagnostics = occupancy_diagnostics(
             S_band,
@@ -273,6 +276,9 @@ class RAS:
             },
         )
         self.result_ = result
+
+        logger.info("Analysis complete!")
+
         return result
 
     def fit_transform(self, S, *, frequency_centers_hz=None) -> RASResult:

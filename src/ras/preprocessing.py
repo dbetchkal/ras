@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+import logging
 import numpy as np
 import pandas as pd
 from scipy.ndimage import gaussian_filter1d, grey_opening
@@ -12,6 +13,7 @@ from .config import PreprocessingConfig
 from .data import Spectrogram
 from .exceptions import InputContractError
 
+logger = logging.getLogger("ras")
 
 @dataclass(frozen=True, slots=True)
 class ExposureResult:
@@ -44,12 +46,17 @@ def estimate_exposure(
     S_O_values = S.values - opened
     del opened
 
+    logger.info("The morphological opening of the spectrogram `S_O` has been computed.")
+
     sigma_samples = (
         config.epsilon_t_seconds / dt_seconds / config.gaussian_fwhm_divisor
     )
+
+    logger.info("Applying gaussian filter... ")
     smooth = gaussian_filter1d(S_O_values, sigma=sigma_samples, axis=0)
     S_E_values = S_O_values - smooth
     del smooth
+    logger.info("Done. Ambient-relative contrast `S_E` has been computed.")
 
     S_O = Spectrogram(
         S_O_values, S.time, S.frequency,
