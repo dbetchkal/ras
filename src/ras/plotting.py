@@ -46,7 +46,7 @@ def event_plotter(
     return image
 
 
-def plot_mst(G, pos=None, *, ax=None, node_color="k", edge_color="silver"):
+def plot_mst(G, pos=None, *, ax=None, node_color="k", edge_color="silver", cmap="pink_r"):
     """Draw the MST without requiring a particular layout policy."""
     import matplotlib.pyplot as plt
     import networkx as nx
@@ -56,7 +56,7 @@ def plot_mst(G, pos=None, *, ax=None, node_color="k", edge_color="silver"):
     if pos is None:
         pos = nx.kamada_kawai_layout(G, dim=2, weight="geo_distance")
     nx.draw(
-        G, pos, node_size=8, node_color=node_color,
+        G, pos, node_size=8, node_color=node_color, cmap=cmap,
         edge_color=edge_color, width=0.4, ax=ax,
     )
     return ax, pos
