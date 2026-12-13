@@ -27,10 +27,15 @@ python -m pip install -e ".[dev,stsw,plot]"
 
 ## Quick start
 
+Try it yourself: `RAS` is applicable to any spectrogram and the **repo provides self-contained demonstrations for [sound level](https://github.com/dbetchkal/ras/blob/release/v0.0.1/examples/RAS%20demonstration%20-%20sound%20level%20spectrogam.ipynb) and [audio data](https://github.com/dbetchkal/ras/blob/release/v0.0.1/examples/RAS%20demonstration%20-%20audio%20spectrogam.ipynb)**.
+
+To use the default analysis on your own spectrogram, `S`, only two lines are necessary:
+
 ```
 model = RAS(RASConfig())    # default configuration
 result = model.analyze(S)   # `S` is a DataFrame with DatetimeIndex and band center-frequency columns
 ```
+
 A `RAS` analysis `result` centrally includes the following objects:
 ```
 S_E = result.S_E            # Ambient-relative spectral contrast
@@ -43,7 +48,7 @@ These trace the process:
 ```math
 S \to S_E \to M \to X_N \to G \to \Pi
 ```
-Try it yourself with the self-contained demonstrations included in this repo. `RAS` works on any spectrogram, so it is applicable to [sound level](https://github.com/dbetchkal/ras/blob/release/v0.0.1/examples/RAS%20demonstration%20-%20sound%20level%20spectrogam.ipynb) and [audio data](https://github.com/dbetchkal/ras/blob/release/v0.0.1/examples/RAS%20demonstration%20-%20audio%20spectrogam.ipynb), alike.
+
 
 ## License
 
