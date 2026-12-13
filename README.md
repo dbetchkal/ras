@@ -5,12 +5,11 @@ Representative Acoustic States (RAS): a general, conceptually principled method 
 
 The repository has been tested with Python 3.12. Runtime dependencies are declared in `pyproject.toml` and installed automatically by pip.
 
-Clone this repository and also [`stsw`](https://github.com/lilythchu/STSW). Optionally, clone [`nps_active_space`](https://github.com/dbetchkal/NPS-ActiveSpace).
+Clone this repository and also [`stsw`](https://github.com/lilythchu/STSW). =
 
 ```bash
 git clone https://github.com/dbetchkal/ras.git
 git clone https://github.com/lilythchu/STSW.git
-git clone https://github.com/dbetchkal/NPS-ActiveSpace.git
 cd ras
 ```
 
@@ -44,6 +43,7 @@ These trace the process:
 ```math
 S \to S_E \to M \to X_N \to G \to \Pi
 ```
+Try it yourself with the self-contained demonstrations included in this repo. `RAS` works on any spectrogram, so it is applicable to [sound level](https://github.com/dbetchkal/ras/blob/release/v0.0.1/examples/RAS%20demonstration%20-%20sound%20level%20spectrogam.ipynb) and [audio data](https://github.com/dbetchkal/ras/blob/release/v0.0.1/examples/RAS%20demonstration%20-%20audio%20spectrogam.ipynb), alike.
 
 ## License
 
