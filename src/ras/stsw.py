@@ -31,7 +31,7 @@ def run_stsw(
         import torch
     except ImportError as exc:
         raise RASDependencyError(
-            "STSW training requires PyTorch. Install ras-acoustics[stsw]."
+            "STSW training requires PyTorch. Install ras[stsw]."
         ) from exc
 
     if stswd_function is None:

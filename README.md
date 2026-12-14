@@ -5,7 +5,7 @@ Representative Acoustic States (RAS): a general, conceptually principled method 
 
 The repository has been tested with Python 3.12. Runtime dependencies are declared in `pyproject.toml` and installed automatically by pip.
 
-Clone this repository and also [`stsw`](https://github.com/lilythchu/STSW). =
+Clone RAS and [`STSW`](https://github.com/lilythchu/STSW) into sibling directories:
 
 ```bash
 git clone https://github.com/dbetchkal/ras.git
@@ -24,6 +24,10 @@ Install required Python packages
 ```bat
 python -m pip install -e ".[dev,stsw,plot]"
 ```
+
+The `stsw` extra installs PyTorch; STSW itself is loaded from the sibling `STSW`
+source checkout. The example notebooks locate that checkout automatically; run
+them with `examples/` as the Jupyter working directory.
 
 ## Quick start
 
