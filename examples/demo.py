@@ -1,7 +1,23 @@
-import glob
 import numpy as np
 import pathlib
 import pandas as pd
+import sys
+
+
+def setup_stsw_import() -> None:
+    """Add the sibling STSW source checkout to the import path."""
+    ras_root = pathlib.Path(__file__).resolve().parents[1]
+    stsw_dir = ras_root.parent / "STSW"
+    if not stsw_dir.is_dir():
+        raise FileNotFoundError(
+            f"STSW checkout not found: {stsw_dir}. Clone STSW next to RAS."
+        )
+
+    stsw_path = str(stsw_dir)
+    if stsw_path in sys.path:
+        sys.path.remove(stsw_path)
+    sys.path.insert(0, stsw_path)
+
 
 def spectrogram_df_from_nvspl_directory(nv_dir):
     '''
@@ -22,7 +38,9 @@ def spectrogram_df_from_nvspl_directory(nv_dir):
         A spectrogram formmated for input into `ras`, e.g., with `pandas.DateTimeIndex` and columns labeled by band center frequency.
     '''
 
-    nv_files = glob.glob(nv_dir + os.sep + "NVSPL*.txt")
+    nv_files = sorted(pathlib.Path(nv_dir).glob("NVSPL*.txt"))
+    if not nv_files:
+        raise FileNotFoundError(f"No NVSPL*.txt files found in {nv_dir}")
     nv = pd.concat([pd.read_csv(nv_file) for nv_file in nv_files])
 
     nv = nv.rename(columns={"STime": "date"})
