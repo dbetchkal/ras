@@ -31,7 +31,7 @@ them with `examples/` as the Jupyter working directory.
 
 ## Quick start
 
-Try it yourself: `RAS` is applicable to any spectrogram and the **repo provides self-contained demonstrations for [sound level](https://github.com/dbetchkal/ras/blob/release/v0.0.1/examples/RAS%20demonstration%20-%20sound%20level%20spectrogam.ipynb) and [audio data](https://github.com/dbetchkal/ras/blob/release/v0.0.1/examples/RAS%20demonstration%20-%20audio%20spectrogam.ipynb)**.
+Try it yourself: `RAS` is applicable to any spectrogram and the **repo provides self-contained demonstrations for [sound level](https://github.com/dbetchkal/ras/blob/main/examples/RAS%20demonstration%20-%20sound%20level%20spectrogam.ipynb) and [audio data](https://github.com/dbetchkal/ras/blob/main/examples/RAS%20demonstration%20-%20audio%20spectrogam.ipynb)**.
 
 To use the default analysis on your own spectrogram, `S`, only two lines are necessary:
 
