@@ -1,6 +1,9 @@
 import numpy as np
 import pathlib
 import pandas as pd
+import re
+from scipy.io import wavfile
+from scipy import signal
 import sys
 
 
@@ -18,6 +21,10 @@ def setup_stsw_import() -> None:
         sys.path.remove(stsw_path)
     sys.path.insert(0, stsw_path)
 
+def setup_ras_import() -> None:
+    """Add ras source (a sibling directory) to the import path."""
+    repo_root = pathlib.Path.cwd().parent  # if the working directory is repo/examples
+    sys.path.insert(0, str(repo_root / "src"))
 
 def spectrogram_df_from_nvspl_directory(nv_dir):
     '''
@@ -137,7 +144,9 @@ def spectrogram_df_from_wav_audio(audio_path, scale="linear", n_bands=128, npers
         unsupported scale or output is requested.
     """
 
-    audio_path = Path(audio_path)
+    audio_path = pathlib.Path(audio_path)
+
+    _RECORDING_TIME_RE = re.compile(r"_(?P<date>\d{8})_(?P<time>\d{6})")
 
     # Extract the recording start time from the filename
     match = _RECORDING_TIME_RE.search(audio_path.stem)
